@@ -2,15 +2,22 @@ name: 16 - 2 - Reusable Workflows
 on:
   workflow_dispatch:
 jobs:
-    maindeploy:
-        uses: rep_prueba/.github/workflows/16-1-reusable-workflow.yaml
-        with:
-            target-directory: 'src'
-    print-outputs:
+  print-outputs:
         runs-on: ubuntu-latest
-        needs: maindeploy
+ #       needs: maindeploy
         steps:
-            - name: Print outputs
-              run: |
-                echo "Build status: ${{ needs.maindeploy.outputs.build-status }}"
-                echo "Deployed URL: ${{ needs.maindeploy.outputs.url }}"
+           - name: Print outputs
+             run: |
+               echo "Build status:"
+   # maindeploy:
+       # uses: ./ghaBabel202603/202603-githubactions-Miguel8226/.github/workflows/16-1-reusable-workflow.yaml
+       # with:
+        #    target-directory: 'src'
+ #   print-outputs:
+  #      runs-on: ubuntu-latest
+ #       needs: maindeploy
+  #      steps:
+   #         - name: Print outputs
+    #          run: |
+      #          echo "Build status: ${{ needs.maindeploy.outputs.build-status }}"
+     #           echo "Deployed URL: ${{ needs.maindeploy.outputs.url }}"
